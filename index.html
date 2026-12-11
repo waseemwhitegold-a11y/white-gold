@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>White Gold Jewelry</title>
+<meta name="claude:search" content="Bilingual Arabic and English gold store prototype for White Gold Jewelry. Browse jewelry, gold bars and gold pounds, pick the karat, and see prices computed from the gram price. Black, white and yellow brand look with dark and light modes. Resembles a gold bullion shop like DahabMasr.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--card:#f6f6f4;--text:#0a0a0a;--mute:#5d5d5d;--line:#dcdcd6;--gold:#FED700;--on-gold:#0a0a0a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--card:#161616;--text:#fff;--mute:#a8a8a8;--line:#2c2c2c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--card:#161616;--text:#fff;--mute:#a8a8a8;--line:#2c2c2c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;line-height:1.6}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--text)}
+.mono{font-family:Georgia,"Times New Roman",serif;font-size:26px;letter-spacing:-3px;direction:ltr}
+.mono b{color:var(--gold)}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--mute);font-family:Georgia,serif}
+.sp{flex:1}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 14px;border-radius:999px}
+.gold{background:var(--gold);color:var(--on-gold);border-color:var(--gold);font-weight:700;text-decoration:none;display:inline-block}
+.hero{padding:28px 0 8px}
+h1{margin:0 0 6px;font-size:clamp(26px,5vw,42px)}
+h1 span{background:var(--gold);color:var(--on-gold);padding:0 10px;border-radius:8px}
+.mute{color:var(--mute)}
+.ticker{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.tk{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:12px}
+.tk b{display:block;font-size:20px}
+.note{font-size:12px;color:var(--mute)}
+.tabs{display:flex;gap:8px;margin:20px 0 10px;flex-wrap:wrap}
+.tabs button.on,.chips button.on{background:var(--gold);color:var(--on-gold);border-color:var(--gold);font-weight:700}
+.chips{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding-bottom:40px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:130px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,#000,#2a2a2a 55%,var(--gold))}
+.info{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{margin:0;font-size:16px}
+.price{font-size:20px;font-weight:800}
+.row{display:flex;gap:6px;align-items:center;font-size:13px;flex-wrap:wrap}
+select{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:3px 6px}
+#admin{border:1px dashed var(--gold);border-radius:12px;padding:12px;margin-bottom:30px}
+.frm,.arow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.arow span{flex:1;min-width:160px}
+input{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px;width:130px}
+footer{border-top:1px solid var(--line);padding:20px 0;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#"><span class="mono">W<b>G</b></span><span><span data-t="brand">White Gold Jewelry</span><small>2KN</small></span></a>
+  <span class="sp"></span>
+  <button id="lang">EN</button>
+  <button id="theme">◐</button>
+  <button id="adminBtn" hidden>⚙</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1><span data-t="h1a">ذهب</span> <span data-t="h1b">أصلي</span></h1>
+    <p class="mute" data-t="sub"></p>
+  </section>
+
+  <div class="ticker" id="ticker"></div>
+  <div class="note" id="feedNote"></div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <section id="admin" hidden></section>
+</main>
+
+<footer><div class="wrap" data-t="foot"></div></footer>
+
+<script type="application/json" id="data" data-keep>{"jewelry":[{"n":{"ar":"خاتم سوليتير","en":"Solitaire ring"},"w":3.5,"m":300},{"n":{"ar":"سلسلة كلاسيك","en":"Classic chain"},"w":8,"m":200},{"n":{"ar":"أسورة","en":"Bracelet"},"w":12},{"n":{"ar":"دبلة","en":"Wedding band"},"w":5},{"n":{"ar":"طقم كامل","en":"Full set"},"w":45},{"n":{"ar":"حلق","en":"Earrings"},"w":4}],"bars":[{"n":{"ar":"سبيكة ذهب","en":"Gold bar"},"w":1},{"n":{"ar":"سبيكة ذهب","en":"Gold bar"},"w":2.5},{"n":{"ar":"سبيكة ذهب","en":"Gold bar"},"w":5},{"n":{"ar":"سبيكة ذهب","en":"Gold bar"},"w":10},{"n":{"ar":"سبيكة ذهب","en":"Gold bar"},"w":20},{"n":{"ar":"سبيكة ذهب","en":"Gold bar"},"w":31.1},{"n":{"ar":"سبيكة ذهب","en":"Gold bar"},"w":50},{"n":{"ar":"سبيكة ذهب","en":"Gold bar"},"w":100}],"pounds":[{"n":{"ar":"جنيه ذهب","en":"Gold pound"},"w":8},{"n":{"ar":"نصف جنيه","en":"Half pound"},"w":4},{"n":{"ar":"ربع جنيه","en":"Quarter pound"},"w":2}]}</script>
+<script data-keep>
+// ===== Settings: connect your live gold price screen here =====
+const FEED_URL = "prices.json";            // e.g. your price API endpoint returning {"24":6893,"21":6031,"18":5170}
+const MAKING = {jewelry:250, bars:45, pounds:0}; // making charge per gram (EGP), edit freely
+let UPDATED="";
+let GRAM = {24:6893, 22:6319, 21:6031, 18:5170}; // sample prices until the feed is connected
+
+const T = {
+ ar:{brand:"وايت جولد للمجوهرات",h1a:"ذهب",h1b:"أصلي",sub:"مشغولات وسبايك وجنيهات ذهب، بأسعار محدثة حسب العيار والوزن.",
+  jewelry:"مشغولات",bars:"سبايك",pounds:"جنيهات",karat:"عيار",gram:"جرام",egp:"ج.م",pg:"سعر الجرام",manage:"إدارة المنتجات",add:"إضافة",publish:"نشر التغييرات",making:"المصنعية للجرام",
+  order:"اطلب الآن",all:"العيار:",sample:"الأسعار الحالية تجريبية حتى يتم الربط بشاشة الأسعار.",live:"آخر تحديث للأسعار:",
+  foot:"© White Gold Jewelry. الأسعار استرشادية وتخضع للتغيير لحظيا.",pound:"جنيه ذهب"},
+ en:{brand:"White Gold Jewelry",h1a:"Genuine",h1b:"Gold",sub:"Jewelry, gold bars and gold pounds, priced live by karat and weight.",
+  jewelry:"Jewelry",bars:"Bars",pounds:"Gold Pounds",karat:"Karat",gram:"g",egp:"EGP",pg:"Gram price",manage:"Manage products",add:"Add",publish:"Publish changes",making:"Making per gram",
+  order:"Order now",all:"Karat:",sample:"Prices are sample values until the price screen is connected.",live:"Prices last updated:",
+  foot:"© White Gold Jewelry. Prices are indicative and change in real time.",pound:"Gold pound"}
+};
+const CATS = {
+ jewelry:{icon:"💍",karats:[18,21,24],items:[
+  {n:{ar:"خاتم سوليتير",en:"Solitaire ring"},w:3.5,m:300},{n:{ar:"سلسلة كلاسيك",en:"Classic chain"},w:8,m:200},
+  {n:{ar:"أسورة",en:"Bracelet"},w:12},{n:{ar:"دبلة",en:"Wedding band"},w:5},
+  {n:{ar:"طقم كامل",en:"Full set"},w:45},{n:{ar:"حلق",en:"Earrings"},w:4}]},
+ bars:{icon:"🟨",karats:[24,21],items:[1,2.5,5,10,20,31.1,50,100].map(w=>({n:{ar:"سبيكة ذهب",en:"Gold bar"},w}))},
+ pounds:{icon:"🪙",karats:[21],items:[{n:{ar:"جنيه ذهب",en:"Gold pound"},w:8},{n:{ar:"نصف جنيه",en:"Half pound"},w:4},{n:{ar:"ربع جنيه",en:"Quarter pound"},w:2}]}
+};
+let lang="ar", cat="jewelry", karat={jewelry:21,bars:24,pounds:21}, cardK={};
+const $=s=>document.querySelector(s), fmt=n=>Math.round(n).toLocaleString(lang==="ar"?"ar-EG":"en-US");
+const t=k=>T[lang][k];
+
+function price(c,w,k,m){return w*(GRAM[k]+m);}
+
+function render(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $("#lang").textContent=lang==="ar"?"EN":"عربي";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("#ticker").innerHTML=[24,21,18].map(k=>`<div class="tk"><span class="mute">${t("pg")} · ${t("karat")} ${k}</span><b>${fmt(GRAM[k])} ${t("egp")}</b></div>`).join("")
+   +`<div class="tk"><span class="mute">${t("pound")} · 21</span><b>${fmt(GRAM[21]*8)} ${t("egp")}</b></div>`;
+  $("#feedNote").textContent=(FEED_URL&&UPDATED)?t("live")+" "+UPDATED:t("sample");
+  $("#tabs").innerHTML=Object.keys(CATS).map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${CATS[c].icon} ${t(c)}</button>`).join("");
+  const ks=CATS[cat].karats;
+  $("#chips").innerHTML=ks.length>1?`<span class="mute">${t("all")}</span>`+ks.map(k=>`<button class="${k===karat[cat]?"on":""}" data-k="${k}">${k}</button>`).join(""):"";
+  $("#grid").innerHTML=CATS[cat].items.map((it,i)=>{
+    const k=karat[cat], m=(it.m!==undefined?it.m:MAKING[cat]);
+    return `<div class="item"><div class="pic">${CATS[cat].icon}</div><div class="info">
+      <h3>${esc(it.n[lang])}</h3>
+      <div class="row"><span>${it.w} ${t("gram")}</span><span>·</span><span>${t("karat")} ${k}</span></div>
+      <div class="price">${fmt(price(cat,it.w,k,m))} ${t("egp")}</div>
+      <div class="note">${t("making")}: ${fmt(m)} ${t("egp")}</div>
+      <a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(it.n[lang]+" "+it.w+"g "+k+"K")}">${t("order")}</a>
+    </div></div>`}).join("");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.c){cat=b.dataset.c;render();}
+  else if(b.dataset.k){karat[cat]=+b.dataset.k;render();}
+  else if(b.id==="lang"){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("wg-lang",lang)}catch(_){}render();}
+  else if(b.id==="theme"){const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("wg-theme",r.dataset.theme)}catch(_){}}
+});
+try{const l=localStorage.getItem("wg-lang");if(l)lang=l;const th=localStorage.getItem("wg-theme");if(th)document.documentElement.dataset.theme=th;}catch(_){}
+async function loadPrices(){
+  if(!FEED_URL) return;
+  try{const r=await fetch(FEED_URL,{cache:"no-cache"});const j=await r.json();UPDATED=j.updated||"";delete j.updated;GRAM=Object.assign(GRAM,j);render();}catch(_){}
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{const d=JSON.parse(document.getElementById("data").textContent);for(const c in d)if(CATS[c])CATS[c].items=d[c];}catch(_){}
+let adminOpen=false, artifactNS=null;
+const _r=render; render=function(){_r();if(adminOpen)renderAdmin();};
+function renderAdmin(){
+  const a=$("#admin"); a.hidden=!adminOpen; if(!adminOpen) return;
+  a.innerHTML=`<h2>${t("manage")} · ${t(cat)}</h2>
+  <div class="frm"><input id="fnA" placeholder="الاسم (عربي)"><input id="fnE" placeholder="Name (EN)"><input id="fw" type="number" step="0.01" placeholder="${t("gram")}"><input id="fm" type="number" placeholder="${t("making")}"><button id="addP" class="gold">${t("add")}</button></div>`
+  +CATS[cat].items.map((it,i)=>`<div class="arow"><span>${esc(it.n[lang])} · ${it.w} ${t("gram")}</span><input type="number" data-i="${i}" value="${it.m!==undefined?it.m:MAKING[cat]}"><button data-del="${i}">✕</button></div>`).join("")
+  +`<button id="pub" class="gold">${t("publish")}</button> <span id="pubMsg" class="note"></span>`;
+}
+async function publishAll(){
+  const msg=$("#pubMsg"); msg.textContent="...";
+  try{
+    const d={}; for(const c in CATS) d[c]=CATS[c].items;
+    const c=document.documentElement.cloneNode(true);
+    c.querySelector("#data").textContent=JSON.stringify(d).replace(/</g,"\\u003c");
+    ["ticker","feedNote","tabs","chips","grid","admin"].forEach(id=>{const e=c.querySelector("#"+id);if(e){e.innerHTML="";}});
+    c.querySelector("#admin").hidden=true; c.querySelector("#adminBtn").hidden=true;
+    c.removeAttribute("data-theme");
+    c.querySelectorAll("script:not([data-keep])").forEach(s=>s.remove());
+    c.querySelectorAll("head > :not(meta):not(title):not(style):not([data-keep])").forEach(s=>s.remove());
+    await artifactNS.publish("<!DOCTYPE html>\n"+c.outerHTML);
+  }catch(err){msg.textContent=(err&&err.message)||"Error";}
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="adminBtn"){adminOpen=!adminOpen;renderAdmin();}
+  else if(b.id==="addP"){
+    const ar=$("#fnA").value.trim(), en=$("#fnE").value.trim(), w=parseFloat($("#fw").value), m=parseFloat($("#fm").value);
+    if((!ar&&!en)||!(w>0)) return;
+    const it={n:{ar:ar||en,en:en||ar},w}; if(!isNaN(m)) it.m=m;
+    CATS[cat].items.push(it); render();
+  }
+  else if(b.dataset.del!==undefined){CATS[cat].items.splice(+b.dataset.del,1);render();}
+  else if(b.id==="pub"){publishAll();}
+});
+document.addEventListener("change",e=>{
+  const i=e.target.dataset&&e.target.dataset.i; if(i===undefined) return;
+  const v=parseFloat(e.target.value); CATS[cat].items[+i].m=isNaN(v)?undefined:v; render();
+});
+async function loadProducts(){
+  try{const r=await fetch("products.json",{cache:"no-cache"});const d=await r.json();for(const c in d)if(CATS[c])CATS[c].items=d[c];render();}catch(_){}
+}
+async function initAdmin(){
+  try{
+    if(!window.claude) return;
+    const u=await claude.use("user"); artifactNS=await claude.use("artifact");
+    if(u&&artifactNS&&await u.canEdit()) $("#adminBtn").hidden=false;
+  }catch(_){}
+}
+render(); loadPrices(); if(FEED_URL) setInterval(loadPrices,30000); initAdmin(); loadProducts();
+</script>
+</body>
+</html>
